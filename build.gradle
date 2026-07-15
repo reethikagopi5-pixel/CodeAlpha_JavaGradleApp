@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.codealpha'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+}
+
+application {
+    mainClass = 'com.codealpha.app.App'
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'com.codealpha.app.App'
+    }
+}
